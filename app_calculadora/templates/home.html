@@ -1,0 +1,89 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{% static 'app_calculadora_style/style.css' %}"
+    />
+    <title>Calculadora</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="calculator">
+        <div class="card-header">
+          <div class="brand">
+            <span class="brand-icon">#</span>
+            <span class="brand-title">Calculadora</span>
+          </div>
+          <button class="darkmode-btn" type="button" aria-label="Alternar modo escuro">
+         
+          </button>
+        </div>
+
+        <form method="post" class="calc-form">
+          {% csrf_token %}
+
+          <div class="display">
+            <span class="display-label">Resultado</span>
+            <div class="display-value">
+              {% if result is not None %}
+              {{ result }}
+              {% else %}
+              0
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="num1">NÚMERO 1</label>
+              <input id="num1" type="number" name="num1" placeholder="0" required />
+            </div>
+            <div class="field">
+              <label for="num2">NÚMERO 2</label>
+              <input id="num2" type="number" name="num2" placeholder="0" required />
+            </div>
+          </div>
+
+          <div class="section-title">OPERAÇÃO</div>
+          <div class="btn-wrapper">
+            <button class="op-btn" type="submit" name="operation" value="add">
+              <span class="op-symbol">+</span>
+              <span class="op-text">SOMA</span>
+            </button>
+            <button class="op-btn" type="submit" name="operation" value="subtract">
+              <span class="op-symbol">-</span>
+              <span class="op-text">SUB</span>
+            </button>
+            <button class="op-btn" type="submit" name="operation" value="multiply">
+              <span class="op-symbol">*</span>
+              <span class="op-text">MULT</span>
+            </button>
+            <button class="op-btn" type="submit" name="operation" value="divide">
+              <span class="op-symbol">/</span>
+              <span class="op-text">DIV</span>
+            </button>
+          </div>
+
+      
+        </form>
+      </div>
+
+      <div class="history">
+        <div class="history-header">HISTÓRICO RECENTE</div>
+        <div class="history-card">
+          {% if history %}
+            {% for item in history %}
+              <p>{{ item }}</p>
+            {% endfor %}
+          {% else %}
+            <p>Nenhum cálculo realizado ainda.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
