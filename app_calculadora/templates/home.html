@@ -10,7 +10,7 @@
     />
     <title>Calculadora</title>
   </head>
-  <body>
+  <body id="body">
     <div class="container">
       <div class="calculator">
         <div class="card-header">
@@ -18,8 +18,13 @@
             <span class="brand-icon">#</span>
             <span class="brand-title">Calculadora</span>
           </div>
-          <button class="darkmode-btn" type="button" aria-label="Alternar modo escuro">
-         
+          <button
+            id="theme-toggle"
+            class="darkmode-btn"
+            type="button"
+            aria-label="Alternar modo escuro"
+          >
+            🌙
           </button>
         </div>
 
@@ -30,9 +35,9 @@
             <span class="display-label">Resultado</span>
             <div class="display-value">
               {% if result is not None %}
-              {{ result }}
+                {{ result }}
               {% else %}
-              0
+                0
               {% endif %}
             </div>
           </div>
@@ -40,11 +45,11 @@
           <div class="fields">
             <div class="field">
               <label for="num1">NÚMERO 1</label>
-              <input id="num1" type="number" name="num1" step="any" placeholder="0" required />
+              <input id="num1" type="number" name="num1" placeholder="0" required />
             </div>
             <div class="field">
               <label for="num2">NÚMERO 2</label>
-              <input id="num2" type="number" name="num2" step="any" placeholder="0" required />
+              <input id="num2" type="number" name="num2" placeholder="0" required />
             </div>
           </div>
 
@@ -67,8 +72,6 @@
               <span class="op-text">DIV</span>
             </button>
           </div>
-
-      
         </form>
       </div>
 
@@ -85,5 +88,28 @@
         </div>
       </div>
     </div>
+
+    <script>
+      const toggleButton = document.getElementById("theme-toggle");
+      const body = document.getElementById("body");
+
+      // Carrega tema salvo
+      if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark-mode");
+        toggleButton.textContent = "☀️";
+      }
+
+      toggleButton.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+
+        if (body.classList.contains("dark-mode")) {
+          localStorage.setItem("theme", "dark");
+          toggleButton.textContent = "☀️";
+        } else {
+          localStorage.setItem("theme", "light");
+          toggleButton.textContent = "🌙";
+        }
+      });
+    </script>
   </body>
 </html>

@@ -220,3 +220,68 @@ button {
   -moz-appearance: none;
   font: inherit;
 }
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark-mode {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.dark-mode .calculator,
+.dark-mode .history-card {
+  background: #1e293b;
+  color: #f8fafc;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.dark-mode .brand-title,
+.dark-mode .display-label,
+.dark-mode .section-title,
+.dark-mode .history-header,
+.dark-mode label,
+.dark-mode p {
+  color: #f8fafc;
+}
+
+.dark-mode .display {
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.dark-mode .display-value {
+  color: #38bdf8;
+}
+
+.dark-mode input {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+}
+
+.dark-mode input::placeholder {
+  color: #94a3b8;
+}
+
+.dark-mode .op-btn {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+.dark-mode .op-btn:hover {
+  background: #475569;
+}
+
+.dark-mode .darkmode-btn {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+}
+
+.dark-mode .history-card p {
+  border-bottom: 1px solid #334155;
+}
+
